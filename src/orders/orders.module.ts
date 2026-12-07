@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Injectable, Module, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { ProductsService } from '../products/products.module';
-import { UsersService } from '../users/users.module';
+import { ProductsModule, ProductsService } from '../products/products.module.js';
+import { UsersModule, UsersService } from '../users/users.module.js';
 
 @Injectable()
 export class OrdersService {
