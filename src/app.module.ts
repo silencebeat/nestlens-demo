@@ -2,13 +2,13 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { DevtoolsModule } from '@nestjs/devtools-integration';
 import { NestLensModule } from 'nestlens-nestjs';
-import { AuthModule } from './auth/auth.module';
-import { DemoModule } from './demo/demo.module';
-import { HealthModule } from './health/health.module';
-import { OrdersModule } from './orders/orders.module';
-import { PaymentsModule } from './payments/payments.module';
-import { ProductsModule } from './products/products.module';
-import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth .module.js';
+import { DemoModule } from './demo/demo .module.js';
+import { HealthModule } from './health/health .module.js';
+import { OrdersModule } from './orders/orders .module.js';
+import { PaymentsModule } from './payments/payments .module.js';
+import { ProductsModule } from './products/products .module.js';
+import { UsersModule } from './users/users .module.js';
 
 @Module({
   imports: [
