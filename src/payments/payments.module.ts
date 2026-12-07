@@ -1,6 +1,6 @@
 import { Controller, Get, Injectable, Module, Param, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { OrdersService } from '../orders/orders.module';
+import { OrdersModule, OrdersService } from '../orders/orders.module.js';
 
 @Injectable()
 export class PaymentsService {
