@@ -4,7 +4,7 @@ A small but realistic NestJS API used to demonstrate [NestLens](https://github.c
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 22.22.3+ (required by the NestJS 12 CLI toolchain)
 - npm
 - NestJS 12
 - A running NestLens dashboard
