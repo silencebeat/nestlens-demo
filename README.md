@@ -66,7 +66,6 @@ The demo already includes `@nestjs/devtools-integration`. It enables Nest's snap
 | POST | `/orders` | Create a demo order |
 | GET | `/payments` | List payments |
 | POST | `/payments/:id/charge` | Simulate a payment |
-| GET | `/demo/traffic` | Generate a short burst of varied requests |
 | GET | `/demo/slow` | Simulate a slow endpoint |
 | GET | `/demo/error` | Generate a controlled HTTP 500 for telemetry demos |
 
