@@ -1,6 +1,6 @@
 import { Controller, Get, Injectable, Module, Param } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthService } from '../auth/auth.module';
+import { AuthModule, AuthService } from '../auth/auth.module';
 
 @Injectable()
 export class UsersService {
@@ -27,12 +27,21 @@ class UsersController {
 
   @Get()
   @ApiOperation({ summary: 'List demo users' })
-  findAll() { return this.users.findAll(); }
+  findAll() {
+    return this.users.findAll();
+  }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a demo user' })
-  findOne(@Param('id') id: string) { return this.users.findOne(id); }
+  findOne(@Param('id') id: string) {
+    return this.users.findOne(id);
+  }
 }
 
-@Module({ imports: [], controllers: [UsersController], providers: [UsersService], exports: [UsersService] })
+@Module({
+  imports: [AuthModule],
+  controllers: [UsersController],
+  providers: [UsersService],
+  exports: [UsersService],
+})
 export class UsersModule {}
