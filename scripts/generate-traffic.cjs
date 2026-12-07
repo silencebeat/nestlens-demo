@@ -16,18 +16,25 @@ const requests = [
 async function run() {
   console.log(`Generating demo traffic against ${baseUrl}`);
   let total = 0;
-  for (const [path, count] of requests) {
-    for (let i = 0; i < count; i++) {
-      try {
-        const response = await fetch(`${baseUrl}${path}`);
-        total++;
-        console.log(`${response.status} ${path}`);
-      } catch (error) {
-        console.error(`Request failed: ${path}`, error.message);
+
+  // Run several rounds so the SDK has time to flush multiple telemetry batches.
+  for (let round = 1; round <= 3; round++) {
+    console.log(`Round ${round}/3`);
+    for (const [path, count] of requests) {
+      for (let i = 0; i < count; i++) {
+        try {
+          const response = await fetch(`${baseUrl}${path}`);
+          total++;
+          console.log(`${response.status} ${path}`);
+        } catch (error) {
+          console.error(`Request failed: ${path}`, error.message);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 120));
       }
-      await new Promise((resolve) => setTimeout(resolve, 120));
     }
+    if (round < 3) await new Promise((resolve) => setTimeout(resolve, 1500));
   }
+
   console.log(`Finished. Sent ${total} requests.`);
 }
 
