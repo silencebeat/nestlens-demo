@@ -4,7 +4,7 @@ import { NestLensLogger, NestLensOpenApiService } from 'nestlens-nestjs';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { snapshot: true });
 
   app.enableCors({
     origin: process.env.DASHBOARD_ORIGIN?.split(',') ?? true,
@@ -21,7 +21,6 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api', app, document);
   app.get(NestLensOpenApiService).setDocument(document);
-
   app.useLogger(app.get(NestLensLogger));
 
   const port = Number(process.env.PORT ?? 8080);
