@@ -44,17 +44,13 @@ npm run start:dev
 Configure the dashboard to use this demo:
 
 ```env
-DEVTOOLS_TARGET_NAME=NestLens Demo
-DEVTOOLS_TARGET_URL=http://127.0.0.1:8000
-DEVTOOLS_API_BASE_URL=http://127.0.0.1:8080
-DEVTOOLS_HEALTH_CHECK_PATH=/health
-DEVTOOLS_OPENAPI_URL=http://127.0.0.1:8080/nestlens/openapi
+DEVTOOLS_TARGETS=[{"id":"nestlens-demo","name":"NestLens Demo","url":"http://127.0.0.1:8000","apiBaseUrl":"http://127.0.0.1:8080","healthCheckPath":"/health","openApiUrl":"http://127.0.0.1:8080/nestlens/openapi","snapshotUrl":"http://127.0.0.1:8080/nestlens/devtools/snapshot"}]
 NESTLENS_TOKEN=the-same-secret-as-the-demo-backend
 ```
 
-The `NESTLENS_TOKEN` value must be identical in the dashboard and this backend. The target ID configured in the backend must match the dashboard target ID (or the target's `id` in `DEVTOOLS_TARGETS`).
+The `NESTLENS_TOKEN` value must be identical in the dashboard and this backend. The backend's `NESTLENS_TARGET_ID=nestlens-demo` must match the `id` in the dashboard's `DEVTOOLS_TARGETS` entry.
 
-For the architecture graph, install and configure the official NestJS Devtools integration in this app, keeping its introspection listener private on port 8000. The SDK's architecture proxy is enabled in the demo configuration and exposes an authenticated endpoint at `/nestlens/devtools/snapshot`.
+The demo already includes `@nestjs/devtools-integration`. It enables Nest's snapshot metadata and starts the Devtools introspection listener on port 8000 in non-production environments. The SDK's architecture proxy is enabled and exposes an authenticated endpoint at `/nestlens/devtools/snapshot`. The listener is disabled when `NODE_ENV=production`; do not expose port 8000 publicly.
 
 ## Demo endpoints
 
