@@ -1,9 +1,9 @@
 import { Controller, Get, HttpException, HttpStatus, Injectable, Module } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { OrdersModule, OrdersService } from '../orders/orders.module';
-import { PaymentsModule, PaymentsService } from '../payments/payments.module';
-import { ProductsModule, ProductsService } from '../products/products.module';
-import { UsersModule, UsersService } from '../users/users.module';
+import { OrdersModule, OrdersService } from '../orders/orders.module.js';
+import { PaymentsModule, PaymentsService } from '../payments/payments.module.js';
+import { ProductsModule, ProductsService } from '../products/products.module.js';
+import { UsersModule, UsersService } from '../users/users.module.js';
 
 @Injectable()
 class DemoService {
