@@ -1,6 +1,6 @@
 import { Controller, Get, Injectable, Module, Param } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthModule, AuthService } from '../auth/auth.module';
+import { AuthModule, AuthService } from '../auth/auth.module.js';
 
 @Injectable()
 export class UsersService {
