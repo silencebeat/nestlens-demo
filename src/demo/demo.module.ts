@@ -1,9 +1,9 @@
 import { Controller, Get, HttpException, HttpStatus, Injectable, Module } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { OrdersService } from '../orders/orders.module';
-import { PaymentsService } from '../payments/payments.module';
-import { ProductsService } from '../products/products.module';
-import { UsersService } from '../users/users.module';
+import { OrdersModule, OrdersService } from '../orders/orders.module';
+import { PaymentsModule, PaymentsService } from '../payments/payments.module';
+import { ProductsModule, ProductsService } from '../products/products.module';
+import { UsersModule, UsersService } from '../users/users.module';
 
 @Injectable()
 class DemoService {
@@ -32,7 +32,9 @@ class DemoController {
 
   @Get('overview')
   @ApiOperation({ summary: 'Show demo data overview' })
-  overview() { return this.demo.overview(); }
+  overview() {
+    return this.demo.overview();
+  }
 
   @Get('slow')
   @ApiOperation({ summary: 'Simulate a slow endpoint for latency charts' })
@@ -50,23 +52,8 @@ class DemoController {
 }
 
 @Module({
-  imports: [UsersServiceModule, ProductsServiceModule, OrdersServiceModule, PaymentsServiceModule],
+  imports: [UsersModule, ProductsModule, OrdersModule, PaymentsModule],
   controllers: [DemoController],
   providers: [DemoService],
 })
-class DemoFeatureModule {}
-
-// Keep the feature module's dependency graph explicit for Nest's module explorer.
-import { Module as NestModule } from '@nestjs/common';
-@NestModule({
-  providers: [UsersService, ProductsService, OrdersService, PaymentsService],
-  exports: [UsersService, ProductsService, OrdersService, PaymentsService],
-})
-class DemoProvidersModule {}
-const UsersServiceModule = DemoProvidersModule;
-const ProductsServiceModule = DemoProvidersModule;
-const OrdersServiceModule = DemoProvidersModule;
-const PaymentsServiceModule = DemoProvidersModule;
-
-@Module({ imports: [DemoProvidersModule, DemoFeatureModule] })
 export class DemoModule {}
