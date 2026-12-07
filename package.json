@@ -2,6 +2,7 @@
   "name": "nestlens-demo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Demo NestJS API for the NestLens dashboard",
   "license": "MIT",
   "engines": { "node": ">=22.22.3" },
